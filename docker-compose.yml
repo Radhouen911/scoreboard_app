@@ -1,0 +1,28 @@
+services:
+  livescoreboard_app:
+    container_name: livescoreboard_app_17000
+    hostname: livescoreboard_app_17000
+    image: livescoreboard_app
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    ports:
+      - "17000:17000"
+    environment:
+      - CTFd_TOKEN=CHANGE_ME_CTFD_TOKEN
+      - start_date=2026-01-01 00:00:00
+      - finish_date=2027-12-31 23:59:59
+      - CTF_TITLE=Local CTF
+      # used for dashboard login
+      - admin_token=CHANGE_ME_ADMIN_TOKEN
+      # needed for socket io to work correctly
+      - DOMAIN=http://localhost
+      - PORT=17000
+      # set to true if domain running on HTTPS
+      # needed for cookie flag "secure"
+      - HTTPS=false
+    volumes:
+      - ./app/activity.log:/app/activity.log
+      - ./app/db:/app/db
+      - ./app/views:/app/views     
+      - ./app/public:/app/public     
